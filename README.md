@@ -1,6 +1,6 @@
 # 🚀 DevOps, Cloud & AI Engineering — Scenario-Based Interview Q&A
 
-> **1,000 real-world questions with plain-language answers** — covering Kubernetes, AWS, CI/CD, Terraform, Docker, Linux/SRE, Observability, Networking, Security, Git, and AI Engineering.
+> **1,050 real-world questions with plain-language answers** — covering Kubernetes, AWS, Azure, CI/CD, Terraform, Docker, Linux/SRE, Observability, Networking, Security, Git, and AI Engineering.
 
 This repo was built as a study companion for DevOps, Cloud, and AI engineers preparing for interviews at all levels. The focus is on **scenario-based questions** — the kind where an interviewer describes a real situation and asks *"what would you do?"* — because that's how mid-to-senior interviews actually work.
 
@@ -14,6 +14,7 @@ Each domain has its own folder with a `scenarios.md` file:
 devops-cloud-interview-scenarios/
 ├── ☸️ kubernetes/scenarios.md          150 questions
 ├── ☁️ aws/scenarios.md                 120 questions
+├── 🔷 azure/scenarios.md                50 questions
 ├── 🔄 ci-cd/scenarios.md               100 questions
 ├── 🏗️ terraform/scenarios.md           100 questions
 ├── 🐳 docker/scenarios.md              100 questions
@@ -36,6 +37,7 @@ devops-cloud-interview-scenarios/
 |--------|-------|-----------|
 | ☸️ [Kubernetes](./kubernetes/scenarios.md) | Container orchestration, pod debugging, deployments, networking | 150 |
 | ☁️ [AWS](./aws/scenarios.md) | EC2, S3, RDS, IAM, Networking, Cost Optimization | 120 |
+| 🔷 [Azure](./azure/scenarios.md) | Governance, Entra ID, networking, AKS, data, cost, resilience | 50 |
 | 🔄 [CI/CD](./ci-cd/scenarios.md) | Pipelines, GitOps, deployments, testing, secret management | 100 |
 | 🏗️ [Terraform](./terraform/scenarios.md) | State management, modules, locking, imports, best practices | 100 |
 | 🐳 [Docker](./docker/scenarios.md) | Images, containers, networking, multi-stage builds, security | 100 |
@@ -58,6 +60,17 @@ The AI domain is concept-first: **20 plain-English concept questions** followed 
 5. **Agents & Tool Use** (8) — tool calling, loops, memory, guardrails
 6. **Production AI / LLMOps** (16) — evals, cost, latency, safety, incident response
 
+### 🔷 Azure Cloud Path
+
+The Azure domain focuses on day-two operations and design decisions across **50 scenarios**:
+
+1. **Foundations, Governance & Cost** (8) — landing zones, policy, quota, recovery
+2. **Identity, Security & Secrets** (8) — Entra ID, managed identity, Key Vault
+3. **Networking** (10) — hub-spoke, private endpoints, DNS, firewalls, DDoS
+4. **Compute & Containers** (10) — VMs, App Service, AKS, Container Apps, scale sets
+5. **Data & Storage** (6) — Blob, Azure SQL, Cosmos DB, backup and replication
+6. **Operations, Resilience & Observability** (8) — Activity Log, alerts, cost, DR, telemetry
+
 ---
 
 ## 🌐 Read On The Go
@@ -68,15 +81,15 @@ We also built a **companion website** so you can browse the same material in a b
 
 **Features**
 
-- 🔍 Search across **1,000+** scenarios instantly
+- 🔍 Search across **1,050+** scenarios instantly
 - 📊 Difficulty levels: **L1** (Fresher), **L2** (Mid), **L3** (Senior)
-- 🗂️ **12 domains** — Kubernetes, AWS, Terraform, CI/CD, Docker, Linux/SRE, Observability, Networking, Security, Git, AI Engineering, and more
+- 🗂️ **13 domains** — Kubernetes, AWS, Azure, Terraform, CI/CD, Docker, Linux/SRE, Observability, Networking, Security, Git, AI Engineering, and more
 - 🔖 Bookmarks for last-minute review
 - 🌙 Dark & light themes, no ads, no tracking
 
 **Live site:** [techikrish.github.io/devops-cloud-interview-scenarios](https://techikrish.github.io/devops-cloud-interview-scenarios/)
 
-![DevOps, Cloud & AI Engineering interview Q&A — web landing (dark theme)](./assets/website-screenshot-1000.png)
+![DevOps, Cloud & AI Engineering interview Q&A — web landing with 13 domains (dark theme)](./assets/website-screenshot-1050.png)
 
 ### Android app (offline)
 
@@ -84,9 +97,9 @@ After that, we shipped an **Android app** that packages the same scenario Q&A fo
 
 **Features**
 
-- 🔍 Search across **1,000+** scenarios instantly — offline
+- 🔍 Search across **1,050+** scenarios instantly — offline
 - 📊 Difficulty levels: **L1** (Fresher), **L2** (Mid), **L3** (Senior)
-- 🗂️ **12 domains** — Kubernetes, AWS, Terraform, CI/CD, Docker, Linux/SRE, Observability, Networking, Security, Git, AI Engineering, and more
+- 🗂️ **13 domains** — Kubernetes, AWS, Azure, Terraform, CI/CD, Docker, Linux/SRE, Observability, Networking, Security, Git, AI Engineering, and more
 - 🔖 Bookmarks for last-minute review
 - 🌙 Dark mode, no ads, no tracking, **100% offline**
 

@@ -20,9 +20,10 @@ python scripts/check_duplicates.py
 ```
 🔍 Checking for duplicate questions...
 
-📁 Found 12 scenario files:
+📁 Found 13 scenario files:
    - ./ai-engineering/scenarios.md
    - ./aws/scenarios.md
+   - ./azure/scenarios.md
    - ./ci-cd/scenarios.md
    - ./docker/scenarios.md
    - ./general-devops/scenarios.md
@@ -36,10 +37,11 @@ python scripts/check_duplicates.py
 
 ✅ Extracted 70 questions from ./ai-engineering/scenarios.md
 ✅ Extracted 120 questions from ./aws/scenarios.md
+✅ Extracted 50 questions from ./azure/scenarios.md
 ✅ Extracted 100 questions from ./ci-cd/scenarios.md
 ...
 
-📊 Total questions found: 1000
+📊 Total questions found: 1050
 
 ✅ No duplicate questions found!
 ```
