@@ -19,6 +19,15 @@ const DOMAINS = [
     file: 'aws/scenarios.md'
   },
   {
+    id: 'azure',
+    emoji: '🔷',
+    title: 'Azure',
+    desc: 'Governance, Entra ID, networking, AKS, data, cost, resilience',
+    count: 50,
+    color: '#0078d4',
+    file: 'azure/scenarios.md'
+  },
+  {
     id: 'ci-cd',
     emoji: '🔄',
     title: 'CI/CD',
@@ -138,6 +147,7 @@ const sidebarSearch = document.getElementById('sidebar-search');
 const levelBtns     = document.querySelectorAll('.level-btn');
 const filterChips   = document.querySelectorAll('.filter-chip');
 const sidebarDomainInfo = document.getElementById('sidebar-domain-info');
+const domainMenu    = document.getElementById('domain-menu');
 
 // ── THEME ──
 const savedTheme = localStorage.getItem('theme') || 'dark';
@@ -153,29 +163,83 @@ function renderDomainGrid() {
   domainGrid.innerHTML = '';
   navDomains.innerHTML = '';
 
-  DOMAINS.forEach(d => {
-    // nav chip
-    const chip = document.createElement('button');
-    chip.className = 'nav-chip';
-    chip.textContent = d.emoji + ' ' + d.title;
-    chip.addEventListener('click', () => openDomain(d));
-    navDomains.appendChild(chip);
+  const totalQuestions = DOMAINS.reduce((sum, d) => sum + d.count, 0);
 
-    // card
-    const card = document.createElement('div');
+  // Keep the static hero and section copy in sync with the domain data
+  const menuBadge = document.querySelector('.domain-menu-badge');
+  if (menuBadge) menuBadge.textContent = DOMAINS.length;
+  const heroStats = document.querySelectorAll('#hero-stats .stat-num');
+  if (heroStats[0]) heroStats[0].textContent = `${totalQuestions.toLocaleString()}+`;
+  if (heroStats[1]) heroStats[1].textContent = DOMAINS.length;
+  const sectionSub = document.querySelector('.section-sub');
+  if (sectionSub) sectionSub.textContent = `${DOMAINS.length} domains, ${totalQuestions.toLocaleString()} questions — pick your weakest area and start practicing`;
+
+  // Header domain menu
+  navDomains.innerHTML = `
+    <div class="domain-menu-head">
+      <span class="domain-menu-eyebrow">Browse all domains</span>
+      <span class="domain-menu-total">${DOMAINS.length} domains · ${totalQuestions.toLocaleString()} questions</span>
+    </div>`;
+  const menuGrid = document.createElement('div');
+  menuGrid.className = 'domain-menu-grid';
+
+  DOMAINS.forEach(d => {
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'domain-menu-item';
+    item.dataset.domainId = d.id;
+    item.innerHTML = `
+      <span class="domain-menu-emoji">${d.emoji}</span>
+      <span class="domain-menu-copy">
+        <span class="domain-menu-title">${d.title}</span>
+        <span class="domain-menu-count">${d.count} questions</span>
+      </span>`;
+    item.addEventListener('click', () => {
+      domainMenu.open = false;
+      openDomain(d);
+    });
+    menuGrid.appendChild(item);
+  });
+  navDomains.appendChild(menuGrid);
+
+  // Domain cards
+  DOMAINS.forEach(d => {
+    const card = document.createElement('button');
+    card.type = 'button';
     card.className = 'domain-card';
     card.style.setProperty('--card-accent', d.color);
+    card.setAttribute('aria-label', `Open ${d.title}: ${d.count} questions`);
     card.innerHTML = `
-      <span class="card-emoji">${d.emoji}</span>
-      <div class="card-title">${d.title}</div>
-      <div class="card-desc">${d.desc}</div>
-      <div class="card-meta">
-        <span class="card-count">${d.count} questions</span>
+      <span class="card-top">
+        <span class="card-emoji">${d.emoji}</span>
+        <span class="card-count">${d.count} Qs</span>
+      </span>
+      <span class="card-title">${d.title}</span>
+      <span class="card-desc">${d.desc}</span>
+      <span class="card-meta">
+        <span class="card-link">Start practicing</span>
         <svg class="card-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </div>`;
+      </span>`;
     card.addEventListener('click', () => openDomain(d));
     domainGrid.appendChild(card);
   });
+
+  // Wide search card fills the final row of the grid
+  const cta = document.createElement('button');
+  cta.type = 'button';
+  cta.className = 'domain-cta';
+  cta.innerHTML = `
+    <span class="cta-copy">
+      <span class="cta-eyebrow">Not sure where to start?</span>
+      <span class="cta-title">Search all ${totalQuestions.toLocaleString()} questions</span>
+      <span class="cta-desc">Jump straight to a service, error message, or topic across every domain.</span>
+    </span>
+    <span class="cta-action">
+      Open search
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </span>`;
+  cta.addEventListener('click', openSearch);
+  domainGrid.appendChild(cta);
 }
 
 // ── MARKDOWN PARSER ──
@@ -333,9 +397,9 @@ async function openDomain(domain) {
   sidebarSearch.value = '';
   levelBtns.forEach(b => b.classList.toggle('active', b.dataset.level === 'all'));
 
-  // update nav chips
-  document.querySelectorAll('.nav-chip').forEach((c, i) => {
-    c.classList.toggle('active', DOMAINS[i].id === domain.id);
+  // update domain menu active state
+  document.querySelectorAll('.domain-menu-item').forEach(item => {
+    item.classList.toggle('active', item.dataset.domainId === domain.id);
   });
 
   // hide hero + domains, show qa
@@ -542,8 +606,16 @@ backBtn.addEventListener('click', () => {
   domainsSection.style.display = '';
   document.getElementById('hero').style.display = '';
   currentDomain = null;
-  document.querySelectorAll('.nav-chip').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.domain-menu-item').forEach(item => item.classList.remove('active'));
   window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Close the domain menu when clicking outside or pressing Escape
+document.addEventListener('click', e => {
+  if (domainMenu.open && !domainMenu.contains(e.target)) domainMenu.open = false;
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && domainMenu.open) domainMenu.open = false;
 });
 
 // ── SEARCH ──

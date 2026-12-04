@@ -77,6 +77,7 @@ Scenarios are organized by domain:
 ```
 kubernetes/scenarios.md
 aws/scenarios.md
+azure/scenarios.md
 ci-cd/scenarios.md
 terraform/scenarios.md
 docker/scenarios.md
@@ -94,6 +95,7 @@ ai-engineering/scenarios.md
 - About infrastructure as code? → `terraform/`
 - Pipeline/deployment automation? → `ci-cd/`
 - Monitoring/logging? → `observability/`
+- Azure governance, Entra ID, AKS, or Azure networking? → `azure/`
 - Firewalls/VPCs/routing? → `networking/`
 - Compliance/secrets/keys? → `security/`
 - LLMs, RAG, inference, agents, or AI production operations? → `ai-engineering/`
