@@ -25,7 +25,8 @@ const DOMAINS = [
     desc: 'Governance, Entra ID, networking, AKS, data, cost, resilience',
     count: 50,
     color: '#0078d4',
-    file: 'azure/scenarios.md'
+    file: 'azure/scenarios.md',
+    isNew: true
   },
   {
     id: 'ci-cd',
@@ -135,8 +136,9 @@ const searchOverlay = document.getElementById('search-overlay');
 const searchInput   = document.getElementById('search-input');
 const searchResults = document.getElementById('search-results');
 const searchEmpty   = document.getElementById('search-empty');
-const navDomains    = document.getElementById('nav-domains');
 const domainGrid    = document.getElementById('domain-grid');
+const domainJump    = document.getElementById('domain-jump');
+const domainJumpBadge = document.getElementById('domain-jump-badge');
 const domainsSection = document.getElementById('domains');
 const qaSection     = document.getElementById('qa-section');
 const qaContent     = document.getElementById('qa-content');
@@ -147,7 +149,6 @@ const sidebarSearch = document.getElementById('sidebar-search');
 const levelBtns     = document.querySelectorAll('.level-btn');
 const filterChips   = document.querySelectorAll('.filter-chip');
 const sidebarDomainInfo = document.getElementById('sidebar-domain-info');
-const domainMenu    = document.getElementById('domain-menu');
 
 // ── THEME ──
 const savedTheme = localStorage.getItem('theme') || 'dark';
@@ -161,46 +162,16 @@ themeToggle.addEventListener('click', () => {
 // ── RENDER DOMAIN GRID ──
 function renderDomainGrid() {
   domainGrid.innerHTML = '';
-  navDomains.innerHTML = '';
 
   const totalQuestions = DOMAINS.reduce((sum, d) => sum + d.count, 0);
 
   // Keep the static hero and section copy in sync with the domain data
-  const menuBadge = document.querySelector('.domain-menu-badge');
-  if (menuBadge) menuBadge.textContent = DOMAINS.length;
+  if (domainJumpBadge) domainJumpBadge.textContent = DOMAINS.length;
   const heroStats = document.querySelectorAll('#hero-stats .stat-num');
   if (heroStats[0]) heroStats[0].textContent = `${totalQuestions.toLocaleString()}+`;
   if (heroStats[1]) heroStats[1].textContent = DOMAINS.length;
   const sectionSub = document.querySelector('.section-sub');
   if (sectionSub) sectionSub.textContent = `${DOMAINS.length} domains, ${totalQuestions.toLocaleString()} questions — pick your weakest area and start practicing`;
-
-  // Header domain menu
-  navDomains.innerHTML = `
-    <div class="domain-menu-head">
-      <span class="domain-menu-eyebrow">Browse all domains</span>
-      <span class="domain-menu-total">${DOMAINS.length} domains · ${totalQuestions.toLocaleString()} questions</span>
-    </div>`;
-  const menuGrid = document.createElement('div');
-  menuGrid.className = 'domain-menu-grid';
-
-  DOMAINS.forEach(d => {
-    const item = document.createElement('button');
-    item.type = 'button';
-    item.className = 'domain-menu-item';
-    item.dataset.domainId = d.id;
-    item.innerHTML = `
-      <span class="domain-menu-emoji">${d.emoji}</span>
-      <span class="domain-menu-copy">
-        <span class="domain-menu-title">${d.title}</span>
-        <span class="domain-menu-count">${d.count} questions</span>
-      </span>`;
-    item.addEventListener('click', () => {
-      domainMenu.open = false;
-      openDomain(d);
-    });
-    menuGrid.appendChild(item);
-  });
-  navDomains.appendChild(menuGrid);
 
   // Domain cards
   DOMAINS.forEach(d => {
@@ -214,7 +185,10 @@ function renderDomainGrid() {
         <span class="card-emoji">${d.emoji}</span>
         <span class="card-count">${d.count} Qs</span>
       </span>
-      <span class="card-title">${d.title}</span>
+      <span class="card-title-row">
+        <span class="card-title">${d.title}</span>
+        ${d.isNew ? '<span class="card-new">New</span>' : ''}
+      </span>
       <span class="card-desc">${d.desc}</span>
       <span class="card-meta">
         <span class="card-link">Start practicing</span>
@@ -396,11 +370,6 @@ async function openDomain(domain) {
   sidebarFilter = '';
   sidebarSearch.value = '';
   levelBtns.forEach(b => b.classList.toggle('active', b.dataset.level === 'all'));
-
-  // update domain menu active state
-  document.querySelectorAll('.domain-menu-item').forEach(item => {
-    item.classList.toggle('active', item.dataset.domainId === domain.id);
-  });
 
   // hide hero + domains, show qa
   domainsSection.style.display = 'none';
@@ -601,21 +570,23 @@ function applyFilters() {
 }
 
 // ── BACK BUTTON ──
-backBtn.addEventListener('click', () => {
+function showLanding() {
   qaSection.style.display = 'none';
   domainsSection.style.display = '';
   document.getElementById('hero').style.display = '';
   currentDomain = null;
-  document.querySelectorAll('.domain-menu-item').forEach(item => item.classList.remove('active'));
+}
+
+backBtn.addEventListener('click', () => {
+  showLanding();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-// Close the domain menu when clicking outside or pressing Escape
-document.addEventListener('click', e => {
-  if (domainMenu.open && !domainMenu.contains(e.target)) domainMenu.open = false;
-});
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && domainMenu.open) domainMenu.open = false;
+domainJump.addEventListener('click', () => {
+  if (currentDomain) showLanding();
+  requestAnimationFrame(() => {
+    domainsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 });
 
 // ── SEARCH ──
