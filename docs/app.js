@@ -25,8 +25,7 @@ const DOMAINS = [
     desc: 'Governance, Entra ID, networking, AKS, data, cost, resilience',
     count: 50,
     color: '#0078d4',
-    file: 'azure/scenarios.md',
-    isNew: true
+    file: 'azure/scenarios.md'
   },
   {
     id: 'ci-cd',
@@ -136,9 +135,8 @@ const searchOverlay = document.getElementById('search-overlay');
 const searchInput   = document.getElementById('search-input');
 const searchResults = document.getElementById('search-results');
 const searchEmpty   = document.getElementById('search-empty');
+const navDomains    = document.getElementById('nav-domains');
 const domainGrid    = document.getElementById('domain-grid');
-const domainJump    = document.getElementById('domain-jump');
-const domainJumpBadge = document.getElementById('domain-jump-badge');
 const domainsSection = document.getElementById('domains');
 const qaSection     = document.getElementById('qa-section');
 const qaContent     = document.getElementById('qa-content');
@@ -162,58 +160,31 @@ themeToggle.addEventListener('click', () => {
 // ── RENDER DOMAIN GRID ──
 function renderDomainGrid() {
   domainGrid.innerHTML = '';
+  navDomains.innerHTML = '';
 
-  const totalQuestions = DOMAINS.reduce((sum, d) => sum + d.count, 0);
-
-  // Keep the static hero and section copy in sync with the domain data
-  if (domainJumpBadge) domainJumpBadge.textContent = DOMAINS.length;
-  const heroStats = document.querySelectorAll('#hero-stats .stat-num');
-  if (heroStats[0]) heroStats[0].textContent = `${totalQuestions.toLocaleString()}+`;
-  if (heroStats[1]) heroStats[1].textContent = DOMAINS.length;
-  const sectionSub = document.querySelector('.section-sub');
-  if (sectionSub) sectionSub.textContent = `${DOMAINS.length} domains, ${totalQuestions.toLocaleString()} questions — pick your weakest area and start practicing`;
-
-  // Domain cards
   DOMAINS.forEach(d => {
-    const card = document.createElement('button');
-    card.type = 'button';
+    // nav chip
+    const chip = document.createElement('button');
+    chip.className = 'nav-chip';
+    chip.textContent = d.emoji + ' ' + d.title;
+    chip.addEventListener('click', () => openDomain(d));
+    navDomains.appendChild(chip);
+
+    // card
+    const card = document.createElement('div');
     card.className = 'domain-card';
     card.style.setProperty('--card-accent', d.color);
-    card.setAttribute('aria-label', `Open ${d.title}: ${d.count} questions`);
     card.innerHTML = `
-      <span class="card-top">
-        <span class="card-emoji">${d.emoji}</span>
-        <span class="card-count">${d.count} Qs</span>
-      </span>
-      <span class="card-title-row">
-        <span class="card-title">${d.title}</span>
-        ${d.isNew ? '<span class="card-new">New</span>' : ''}
-      </span>
-      <span class="card-desc">${d.desc}</span>
-      <span class="card-meta">
-        <span class="card-link">Start practicing</span>
+      <span class="card-emoji">${d.emoji}</span>
+      <div class="card-title">${d.title}</div>
+      <div class="card-desc">${d.desc}</div>
+      <div class="card-meta">
+        <span class="card-count">${d.count} questions</span>
         <svg class="card-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </span>`;
+      </div>`;
     card.addEventListener('click', () => openDomain(d));
     domainGrid.appendChild(card);
   });
-
-  // Wide search card fills the final row of the grid
-  const cta = document.createElement('button');
-  cta.type = 'button';
-  cta.className = 'domain-cta';
-  cta.innerHTML = `
-    <span class="cta-copy">
-      <span class="cta-eyebrow">Not sure where to start?</span>
-      <span class="cta-title">Search all ${totalQuestions.toLocaleString()} questions</span>
-      <span class="cta-desc">Jump straight to a service, error message, or topic across every domain.</span>
-    </span>
-    <span class="cta-action">
-      Open search
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-    </span>`;
-  cta.addEventListener('click', openSearch);
-  domainGrid.appendChild(cta);
 }
 
 // ── MARKDOWN PARSER ──
@@ -370,6 +341,11 @@ async function openDomain(domain) {
   sidebarFilter = '';
   sidebarSearch.value = '';
   levelBtns.forEach(b => b.classList.toggle('active', b.dataset.level === 'all'));
+
+  // update nav chips
+  document.querySelectorAll('.nav-chip').forEach((c, i) => {
+    c.classList.toggle('active', DOMAINS[i].id === domain.id);
+  });
 
   // hide hero + domains, show qa
   domainsSection.style.display = 'none';
@@ -570,23 +546,13 @@ function applyFilters() {
 }
 
 // ── BACK BUTTON ──
-function showLanding() {
+backBtn.addEventListener('click', () => {
   qaSection.style.display = 'none';
   domainsSection.style.display = '';
   document.getElementById('hero').style.display = '';
   currentDomain = null;
-}
-
-backBtn.addEventListener('click', () => {
-  showLanding();
+  document.querySelectorAll('.nav-chip').forEach(c => c.classList.remove('active'));
   window.scrollTo({ top: 0, behavior: 'smooth' });
-});
-
-domainJump.addEventListener('click', () => {
-  if (currentDomain) showLanding();
-  requestAnimationFrame(() => {
-    domainsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
 });
 
 // ── SEARCH ──
