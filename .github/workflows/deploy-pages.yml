@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -38,6 +39,27 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: 'docs'
+
+      - name: Wait for Pages artifact
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const artifactName = 'github-pages';
+            for (let attempt = 1; attempt <= 30; attempt++) {
+              const { data } = await github.rest.actions.listWorkflowRunArtifacts({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                run_id: context.runId,
+              });
+              const artifact = data.artifacts.find(a => a.name === artifactName && !a.expired);
+              if (artifact) {
+                core.info(`Found ${artifactName} artifact (${artifact.size_in_bytes} bytes).`);
+                return;
+              }
+              core.info(`Waiting for ${artifactName} artifact (attempt ${attempt}/30)...`);
+              await new Promise(resolve => setTimeout(resolve, 2000));
+            }
+            core.setFailed(`Timed out waiting for ${artifactName} artifact.`);
 
       - name: Deploy to GitHub Pages
         id: deployment

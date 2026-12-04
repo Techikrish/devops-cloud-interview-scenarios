@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261204-1" />
+  <link rel="stylesheet" href="style.css?v=20261204-2" />
 </head>
 <body>
 
@@ -23,13 +23,8 @@
         </div>
       </div>
 
-      <nav class="domain-nav" aria-label="Domain navigation">
-        <button class="domain-jump" id="domain-jump" type="button">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-          <span>All Domains</span>
-          <span class="domain-jump-badge" id="domain-jump-badge">13</span>
-          <svg class="domain-jump-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-        </button>
+      <nav class="nav-domains" id="nav-domains" aria-label="Domain navigation">
+        <!-- Populated by JS -->
       </nav>
 
       <div class="header-actions">
@@ -74,7 +69,7 @@
   <section class="hero" id="hero">
     <div class="hero-bg"></div>
     <div class="hero-content">
-      <div class="hero-badge">Community-driven · Now with Azure Cloud</div>
+      <div class="hero-badge">Community-driven · Open Source</div>
       <h1 class="hero-title">
         <span class="gradient-text">1,050+ Scenario</span> Interview Q&A
       </h1>
@@ -100,7 +95,7 @@
   <section class="domains-section" id="domains">
     <div class="section-inner">
       <h2 class="section-title">Choose Your Domain</h2>
-      <p class="section-sub">13 domains, 1,050 questions — pick your weakest area and start practicing</p>
+      <p class="section-sub">Pick your weakest area and start practicing scenario-based questions</p>
       <div class="domain-grid" id="domain-grid">
         <!-- Populated by JS -->
       </div>
@@ -162,6 +157,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261204-1"></script>
+  <script src="app.js?v=20261204-2"></script>
 </body>
 </html>
